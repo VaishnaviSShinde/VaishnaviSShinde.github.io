@@ -3,29 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vaishnavi Sunil Shinde — Full Stack Developer portfolio." />
-  <meta name="author" content="Vaishnavi Sunil Shinde" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Vaishnavi Shinde — Full Stack Developer. Building reliable products across frontend, backend, databases, and infrastructure." />
+  <meta name="author" content="Vaishnavi Shinde" />
   <title>Vaishnavi Shinde | Full Stack Developer</title>
 
   <style>
+    /* === CSS VARIABLES & RESET === */
     :root {
-      --bg: #f7f8fc;
-      --surface: #ffffff;
-      --surface-2: #f1f3f8;
-      --text: #111827;
-      --muted: #667085;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --bg: #ffffff;
+      --bg-light: #f9fafb;
       --border: #e5e7eb;
-      --accent: #635bff;
-      --accent-dark: #4f46e5;
-      --shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
-      --radius: 18px;
-      --max: 1120px;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --radius: 8px;
+      --max-width: 900px;
+      --spacing: 20px;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -33,123 +37,148 @@
     }
 
     body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      font-size: 16px;
     }
 
     a {
-      color: inherit;
+      color: var(--accent);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* === LAYOUT === */
     .container {
-      width: min(var(--max), calc(100% - 40px));
+      max-width: var(--max-width);
       margin: 0 auto;
+      padding: 0 var(--spacing);
     }
 
-    /* Navigation */
+    /* === NAVIGATION === */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247, 248, 252, 0.88);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
     }
 
     .nav-inner {
-      height: 72px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
     }
 
     .logo {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      letter-spacing: -0.02em;
     }
 
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
+    .nav-menu {
       display: flex;
-      gap: 28px;
-      align-items: center;
+      gap: 32px;
       list-style: none;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 600;
+      align-items: center;
     }
 
-    .nav-links a:hover {
+    .nav-menu a {
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
       color: var(--text);
     }
 
     .nav-cta {
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: var(--text);
+      background: var(--accent);
       color: white !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
     }
 
-    /* Hero */
+    .nav-cta:hover {
+      background: var(--accent-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* === HERO === */
     .hero {
-      min-height: calc(100vh - 72px);
-      display: flex;
-      align-items: center;
-      padding: 90px 0;
+      padding: 80px 0;
     }
 
-    .hero-grid {
+    .hero-content {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 70px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
       align-items: center;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
+    .hero-text h1 {
+      font-size: clamp(40px, 5vw, 56px);
+      line-height: 1.1;
       margin-bottom: 24px;
+      letter-spacing: -0.02em;
+      font-weight: 800;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      background: #22c55e;
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: clamp(48px, 7vw, 78px);
-      line-height: 0.98;
-      letter-spacing: -0.065em;
-      max-width: 780px;
-      margin-bottom: 24px;
-    }
-
-    h1 span {
+    .hero-text h1 span {
       color: var(--accent);
     }
 
     .hero-description {
-      max-width: 700px;
-      color: var(--muted);
       font-size: 18px;
-      margin-bottom: 34px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin: 32px 0;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 6px;
     }
 
     .hero-buttons {
@@ -161,20 +190,20 @@
     .button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 19px;
-      border-radius: 11px;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 600;
       font-size: 14px;
-      font-weight: 750;
-      transition: 0.2s ease;
+      transition: all 0.2s ease;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
+      color: var(--text);
     }
 
     .button:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
+      background: var(--bg-light);
+      border-color: var(--text);
     }
 
     .button.primary {
@@ -185,91 +214,110 @@
 
     .button.primary:hover {
       background: var(--accent-dark);
+      border-color: var(--accent-dark);
     }
 
     .hero-card {
-      background: var(--surface);
+      background: var(--bg-light);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     .avatar {
-      width: 82px;
-      height: 82px;
-      border-radius: 22px;
-      display: grid;
-      place-items: center;
-      background: #ecebff;
-      color: var(--accent);
-      font-size: 28px;
-      font-weight: 850;
-      margin-bottom: 22px;
+      width: 70px;
+      height: 70px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+      flex-shrink: 0;
     }
 
-    .hero-card h3 {
+    .card-info h3 {
       font-size: 18px;
-      margin-bottom: 5px;
+      margin-bottom: 2px;
     }
 
-    .hero-card p {
-      color: var(--muted);
+    .card-info p {
+      color: var(--text-light);
       font-size: 14px;
     }
 
     .quick-info {
-      margin-top: 25px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
       display: grid;
-      gap: 13px;
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
     }
 
-    .quick-info div {
+    .info-row {
       display: flex;
       justify-content: space-between;
-      gap: 20px;
-      font-size: 13px;
+      align-items: center;
+      font-size: 14px;
     }
 
-    .quick-info strong {
-      color: var(--muted);
+    .info-row strong {
+      color: var(--text-light);
       font-weight: 600;
     }
 
-    /* Sections */
+    .info-row span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* === SECTIONS === */
     section {
-      padding: 100px 0;
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section:first-of-type {
+      border-top: none;
     }
 
     .section-header {
-      max-width: 700px;
-      margin-bottom: 45px;
+      margin-bottom: 40px;
     }
 
     .section-label {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
       margin-bottom: 12px;
     }
 
     h2 {
-      font-size: clamp(32px, 4vw, 48px);
-      letter-spacing: -0.045em;
-      line-height: 1.08;
-      margin-bottom: 14px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      font-weight: 800;
     }
 
     .section-description {
-      color: var(--muted);
+      color: var(--text-light);
       font-size: 16px;
+      line-height: 1.7;
+      margin-top: 8px;
     }
 
-    /* About */
+    /* === ABOUT === */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -277,310 +325,405 @@
     }
 
     .info-card {
-      background: var(--surface);
+      background: var(--bg-light);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
     }
 
     .info-card h3 {
-      margin-bottom: 12px;
       font-size: 18px;
+      margin-bottom: 12px;
+      font-weight: 700;
     }
 
     .info-card p {
-      color: var(--muted);
+      color: var(--text-light);
+      line-height: 1.8;
     }
 
-    /* Experience */
+    /* === EXPERIENCE === */
     .timeline {
-      position: relative;
       display: grid;
       gap: 24px;
     }
 
     .timeline-item {
-      background: var(--surface);
+      background: var(--bg-light);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 30px;
+      padding: 28px;
     }
 
-    .timeline-top {
+    .timeline-header {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .timeline-top h3 {
-      font-size: 21px;
+    .timeline-item h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .company {
+    .timeline-company {
+      font-size: 14px;
       color: var(--accent);
-      font-weight: 750;
-      margin-top: 3px;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
 
-    .date {
-      white-space: nowrap;
-      color: var(--muted);
+    .timeline-date {
       font-size: 13px;
-      font-weight: 650;
+      color: var(--text-light);
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: right;
     }
 
-    ul.clean {
+    .timeline-item ul {
       list-style: none;
       display: grid;
-      gap: 11px;
+      gap: 10px;
     }
 
-    ul.clean li {
+    .timeline-item li {
+      color: var(--text-light);
+      padding-left: 20px;
       position: relative;
-      padding-left: 21px;
-      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
     }
 
-    ul.clean li::before {
-      content: "";
+    .timeline-item li::before {
+      content: "→";
       position: absolute;
       left: 0;
-      top: 0.72em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
+      color: var(--accent);
+      font-weight: bold;
     }
 
-    /* Projects */
-    .projects {
+    /* === PROJECTS === */
+    .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
 
-    .project {
-      background: var(--surface);
+    .project-card {
+      background: var(--bg-light);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 30px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
     }
 
     .project-number {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       color: var(--accent);
-      font-weight: 850;
-      font-size: 13px;
       margin-bottom: 16px;
     }
 
-    .project h3 {
-      font-size: 25px;
-      margin-bottom: 10px;
-      letter-spacing: -0.025em;
+    .project-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
 
-    .project > p {
-      color: var(--muted);
+    .project-card > p {
+      color: var(--text-light);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .project-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
       margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .project-card li {
+      color: var(--text-light);
+      padding-left: 20px;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .project-card li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin: auto 0 22px;
-      padding-top: 15px;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     .tag {
-      background: var(--surface-2);
+      display: inline-block;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #475467;
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
     }
 
-    /* Skills */
-    .skill-grid {
+    /* === SKILLS === */
+    .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
 
     .skill-card {
-      background: var(--surface);
+      background: var(--bg-light);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 23px;
+      border-radius: var(--radius);
+      padding: 24px;
     }
 
     .skill-card h3 {
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
     .skill-card p {
-      color: var(--muted);
+      color: var(--text-light);
       font-size: 14px;
+      line-height: 1.6;
     }
 
-    /* Achievements */
-    .achievement-grid {
+    /* === ACHIEVEMENTS === */
+    .achievements-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
 
     .achievement {
-      padding: 25px;
-      background: var(--surface);
+      background: var(--bg-light);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: var(--radius);
+      padding: 24px;
     }
 
     .achievement strong {
       display: block;
       font-size: 16px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
     }
 
     .achievement p {
-      color: var(--muted);
+      color: var(--text-light);
       font-size: 14px;
+      line-height: 1.6;
     }
 
-    /* Education */
-    .education {
+    /* === EDUCATION === */
+    .education-list {
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
 
     .education-item {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 20px;
-      padding: 22px 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
     }
 
     .education-item h3 {
       font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
     .education-item p {
-      color: var(--muted);
+      color: var(--text-light);
       font-size: 14px;
     }
 
-    /* Contact */
-    .contact-box {
-      background: #111827;
+    .education-date {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* === CONTACT === */
+    .contact-section {
+      background: var(--text);
       color: white;
-      border-radius: 24px;
-      padding: 55px;
+      border-radius: var(--radius);
+      padding: 50px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 40px;
     }
 
-    .contact-box h2 {
-      margin-bottom: 10px;
+    .contact-text h2 {
+      color: white;
+      margin-bottom: 12px;
     }
 
-    .contact-box p {
-      color: #aeb6c5;
-      max-width: 600px;
+    .contact-text p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 500px;
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .contact-links a {
-      border: 1px solid #374151;
-      padding: 11px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
     }
 
     .contact-links a:hover {
-      background: #1f2937;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
     }
 
+    /* === FOOTER === */
     footer {
-      padding: 30px 0 45px;
-      color: var(--muted);
-      font-size: 13px;
+      padding: 40px 0;
       text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    /* Responsive */
-    @media (max-width: 850px) {
-      .nav-links {
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
         display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 16px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+        z-index: 99;
       }
 
-      .hero {
-        padding: 65px 0;
+      .nav-menu.active {
+        display: flex;
       }
 
-      .hero-grid,
-      .about-grid,
-      .projects {
+      .hero-content {
         grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
         gap: 40px;
       }
 
-      .skill-grid,
-      .achievement-grid {
-        grid-template-columns: 1fr 1fr;
+      .hero-stats {
+        gap: 20px;
       }
 
-      .contact-box {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .container {
-        width: min(var(--max), calc(100% - 28px));
-      }
-
-      section {
-        padding: 70px 0;
-      }
-
-      h1 {
-        font-size: 48px;
-      }
-
-      .skill-grid,
-      .achievement-grid {
+      .about-grid,
+      .projects-grid,
+      .skills-grid,
+      .achievements-grid {
         grid-template-columns: 1fr;
       }
 
-      .timeline-top,
+      .contact-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
       .education-item {
         flex-direction: column;
       }
 
-      .contact-box {
+      .education-date {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --spacing: 16px;
+        --max-width: 100%;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .timeline-header {
+        flex-direction: column;
+      }
+
+      .timeline-date {
+        text-align: left;
+      }
+
+      .contact-section {
         padding: 32px;
+      }
+
+      .skills-grid {
+        gap: 16px;
+      }
+
+      .skill-card {
+        padding: 20px;
       }
     }
   </style>
@@ -591,15 +734,17 @@
   <!-- Navigation -->
   <nav>
     <div class="container nav-inner">
-      <a href="#home" class="logo">Vaishnavi<span>.</span></a>
-
-      <ul class="nav-links">
+      <a href="#home" class="logo">Vaishnavi</a>
+      
+      <ul class="nav-menu">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact" class="nav-cta">Contact</a></li>
       </ul>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
     </div>
   </nav>
 
@@ -607,53 +752,62 @@
 
     <!-- Hero -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-
-        <div>
-          <div class="eyebrow">
-            <span class="status-dot"></span>
-            Full Stack Developer · Pune, India
-          </div>
-
+      <div class="container hero-content">
+        
+        <div class="hero-text">
           <h1>
             Building reliable products across the
             <span>full stack.</span>
           </h1>
 
           <p class="hero-description">
-            I'm Vaishnavi Shinde, a Full Stack Developer with 1.5+ years
-            of professional experience building frontend applications,
-            backend microservices, APIs, databases, and infrastructure.
+            I'm Vaishnavi Shinde, a Full Stack Developer with 1.5+ years of professional experience building frontend applications, backend microservices, APIs, databases, and infrastructure. I solve problems from interface to infrastructure.
           </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-value">1.5+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">10+</span>
+              <span class="stat-label">Technologies</span>
+            </div>
+          </div>
 
           <div class="hero-buttons">
             <a href="#projects" class="button primary">View Projects →</a>
             <a href="mailto:vaishnavi.shinde@indiraicem.ac.in" class="button">Get in Touch</a>
             <a href="https://www.linkedin.com/in/vaishnavi-shinde1" target="_blank" rel="noopener" class="button">LinkedIn ↗</a>
+            <a href="https://github.com/VaishnaviSShinde" target="_blank" rel="noopener" class="button">GitHub ↗</a>
           </div>
         </div>
 
         <aside class="hero-card">
-          <div class="avatar">VS</div>
-          <h3>Vaishnavi Sunil Shinde</h3>
-          <p>Full Stack Developer</p>
+          <div class="hero-card-header">
+            <div class="avatar">VS</div>
+            <div class="card-info">
+              <h3>Vaishnavi Shinde</h3>
+              <p>Full Stack Developer</p>
+            </div>
+          </div>
 
           <div class="quick-info">
-            <div>
+            <div class="info-row">
               <strong>Experience</strong>
               <span>1.5+ years</span>
             </div>
-            <div>
+            <div class="info-row">
               <strong>Location</strong>
               <span>Pune, India</span>
             </div>
-            <div>
+            <div class="info-row">
               <strong>Focus</strong>
-              <span>Full Stack Development</span>
+              <span>Full Stack Dev</span>
             </div>
-            <div>
+            <div class="info-row">
               <strong>Current</strong>
-              <span>Enovate IT Outsourcing</span>
+              <span>Enovate IT</span>
             </div>
           </div>
         </aside>
@@ -668,9 +822,7 @@
           <div class="section-label">About</div>
           <h2>Engineering from interface to infrastructure.</h2>
           <p class="section-description">
-            I enjoy working across the complete product stack — from building
-            responsive interfaces and APIs to databases, messaging systems,
-            testing, monitoring, and infrastructure.
+            I enjoy working across the complete product stack — from building responsive interfaces and APIs to databases, messaging systems, testing, monitoring, and infrastructure.
           </p>
         </div>
 
@@ -678,20 +830,14 @@
           <div class="info-card">
             <h3>What I do</h3>
             <p>
-              Develop and maintain production applications across frontend
-              and backend layers, work with microservices and REST APIs,
-              design database workflows, investigate production issues,
-              and contribute to technical documentation and architecture.
+              Develop and maintain production applications across frontend and backend layers, work with microservices and REST APIs, design database workflows, investigate production issues, and contribute to technical documentation and architecture.
             </p>
           </div>
 
           <div class="info-card">
             <h3>How I work</h3>
             <p>
-              I work comfortably across unfamiliar codebases, understand
-              existing business logic, debug issues through logs and code,
-              collaborate through Git workflows, and take features from
-              implementation through testing and deployment-related changes.
+              I work comfortably across unfamiliar codebases, understand existing business logic, debug issues through logs and code, collaborate through Git workflows, and take features from implementation through testing and deployment.
             </p>
           </div>
         </div>
@@ -705,23 +851,22 @@
           <div class="section-label">Experience</div>
           <h2>Professional experience</h2>
           <p class="section-description">
-            Building and maintaining full-stack systems in a professional
-            production environment since January 2025.
+            Building and maintaining full-stack systems in a professional production environment since January 2025.
           </p>
         </div>
 
         <div class="timeline">
 
           <article class="timeline-item">
-            <div class="timeline-top">
+            <div class="timeline-header">
               <div>
                 <h3>Full Stack Developer</h3>
-                <div class="company">Enovate IT Outsourcing Pvt Ltd · Pune, India</div>
+                <div class="timeline-company">Enovate IT Outsourcing Pvt Ltd · Pune, India</div>
               </div>
-              <div class="date">Jan 2025 — Present</div>
+              <div class="timeline-date">Jan 2025 — Present</div>
             </div>
 
-            <ul class="clean">
+            <ul>
               <li>Develop and maintain backend microservices using Node.js and FastAPI.</li>
               <li>Develop and maintain frontend features using Vue 3, React, and Quasar.</li>
               <li>Design and integrate REST APIs between frontend and backend services.</li>
@@ -747,23 +892,20 @@
           <div class="section-label">Selected Work</div>
           <h2>Projects I've worked on.</h2>
           <p class="section-description">
-            A selection of production-oriented systems spanning full-stack
-            development, distributed services, databases, and infrastructure.
+            A selection of production-oriented systems spanning full-stack development, distributed services, databases, and infrastructure.
           </p>
         </div>
 
-        <div class="projects">
+        <div class="projects-grid">
 
-          <article class="project">
+          <article class="project-card">
             <div class="project-number">01 · FULL STACK</div>
             <h3>KPI Scorer</h3>
             <p>
-              A KPI performance management system where employees are evaluated
-              through KPI submission windows, moderators score KPIs, and the
-              system generates performance summaries and AI-powered reports.
+              A KPI performance management system where employees are evaluated through KPI submission windows, moderators score KPIs, and the system generates performance summaries and AI-powered reports.
             </p>
 
-            <ul class="clean">
+            <ul>
               <li>Worked across authentication, KPI scoring, validation, moderator scoring, reports, notifications, and organization hierarchy.</li>
               <li>Implemented and modified KPI and KSW backend APIs.</li>
               <li>Fixed issues across frontend, backend, and database layers.</li>
@@ -781,17 +923,14 @@
             </div>
           </article>
 
-          <article class="project">
+          <article class="project-card">
             <div class="project-number">02 · INFRASTRUCTURE</div>
             <h3>Local Mail</h3>
             <p>
-              A self-hosted email sending platform designed as a private
-              alternative to third-party transactional email services.
-              It provides domain management, API keys, templates, analytics,
-              bounce tracking, and a central administration dashboard.
+              A self-hosted email sending platform designed as a private alternative to third-party transactional email services. It provides domain management, API keys, templates, analytics, bounce tracking, and a central administration dashboard.
             </p>
 
-            <ul class="clean">
+            <ul>
               <li>Built and integrated the React frontend from scratch with live backend APIs and no remaining mock data.</li>
               <li>Worked on the email domain verification process.</li>
               <li>Built production-grade email infrastructure including SPF, DKIM, and DMARC authentication.</li>
@@ -823,7 +962,7 @@
           <h2>Tools I work with.</h2>
         </div>
 
-        <div class="skill-grid">
+        <div class="skills-grid">
 
           <div class="skill-card">
             <h3>Languages</h3>
@@ -882,28 +1021,25 @@
           <h2>What I bring to a team.</h2>
         </div>
 
-        <div class="achievement-grid">
+        <div class="achievements-grid">
           <div class="achievement">
             <strong>Full-stack ownership</strong>
             <p>
-              Experience delivering features across frontend, backend,
-              databases, and infrastructure rather than working in only one layer.
+              Experience delivering features across frontend, backend, databases, and infrastructure rather than working in only one layer.
             </p>
           </div>
 
           <div class="achievement">
             <strong>Production problem solving</strong>
             <p>
-              Diagnosed complex issues including Celery task registration,
-              Postfix routing, and Alembic migration conflicts.
+              Diagnosed complex issues including Celery task registration, Postfix routing, and Alembic migration conflicts.
             </p>
           </div>
 
           <div class="achievement">
             <strong>AI-powered applications</strong>
             <p>
-              Worked on AI-powered KPI performance summaries and integrated
-              language-model output into a production system.
+              Worked on AI-powered KPI performance summaries and integrated language-model output into a production system.
             </p>
           </div>
         </div>
@@ -918,14 +1054,14 @@
           <h2>Academic background</h2>
         </div>
 
-        <div class="education">
+        <div class="education-list">
 
           <div class="education-item">
             <div>
               <h3>Master of Computer Application (MCA)</h3>
               <p>Indira College of Engineering and Management, Pune</p>
             </div>
-            <div class="date">2025 · Pursuing</div>
+            <div class="education-date">2025 · Pursuing</div>
           </div>
 
           <div class="education-item">
@@ -933,7 +1069,7 @@
               <h3>Bachelor of Science (BSc)</h3>
               <p>Y.C.I. Science College</p>
             </div>
-            <div class="date">2022 · CGPA 9.48</div>
+            <div class="education-date">2022 · CGPA 9.48</div>
           </div>
 
         </div>
@@ -943,13 +1079,12 @@
     <!-- Contact -->
     <section id="contact">
       <div class="container">
-        <div class="contact-box">
-          <div>
+        <div class="contact-section">
+          <div class="contact-text">
             <div class="section-label">Contact</div>
             <h2>Let's build something useful.</h2>
             <p>
-              Interested in collaborating, discussing a project, or exploring
-              a full-stack opportunity? Feel free to reach out.
+              Interested in collaborating, discussing a project, or exploring a full-stack opportunity? Feel free to reach out.
             </p>
           </div>
 
@@ -969,6 +1104,21 @@
       © 2026 Vaishnavi Sunil Shinde · Full Stack Developer
     </div>
   </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      const menu = document.querySelector('.nav-menu');
+      menu.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav-menu').classList.remove('active');
+      });
+    });
+  </script>
 
 </body>
 </html>
