@@ -1198,12 +1198,12 @@
           </h1>
 
           <p class="hero-description">
-            I'm Vaishnavi Sunil Shinde, a Full Stack Developer with 1.5+ years of professional experience. I solve problems from interface to infrastructure, designing systems that scale.
+            I'm Vaishnavi Sunil Shinde, a Full Stack Developer with ~2 years of professional experience. I solve problems from interface to infrastructure, designing systems that scale.
           </p>
 
           <div class="hero-stats">
             <div class="stat">
-              <span class="stat-value">1.5+</span>
+              <span class="stat-value">~2</span>
               <span class="stat-label">Years Experience</span>
             </div>
             <div class="stat">
@@ -1214,7 +1214,7 @@
 
           <div class="hero-buttons">
             <a href="#projects" class="button primary">View Projects →</a>
-            <a href="mailto:vaishnavi.shinde@indiraicem.ac.in" class="button">Get in Touch</a>
+            <a href="mailto:vaishnavi.shinde7274@gmail.com" class="button">Get in Touch</a>
             <a href="https://www.linkedin.com/in/vaishnavi-shinde1" target="_blank" rel="noopener" class="button">LinkedIn ↗</a>
             <a href="https://github.com/VaishnaviSShinde" target="_blank" rel="noopener" class="button">GitHub ↗</a>
           </div>
@@ -1232,7 +1232,7 @@
           <div class="quick-info">
             <div class="info-row">
               <strong>Experience</strong>
-              <span>1.5+ years</span>
+              <span>~2 years</span>
             </div>
             <div class="info-row">
               <strong>Location</strong>
@@ -1303,16 +1303,10 @@
             </div>
 
             <ul>
-              <li>Develop and maintain backend microservices using Node.js and FastAPI.</li>
-              <li>Develop and maintain frontend features using Vue 3, React, and Quasar.</li>
-              <li>Design and integrate REST APIs between frontend and backend services.</li>
-              <li>Work with PostgreSQL using Sequelize and SQLModel ORM.</li>
-              <li>Work with microservices communicating through NATS messaging.</li>
-              <li>Implement new features and fix bugs across frontend, backend, and database layers.</li>
-              <li>Write and maintain unit tests using Mocha, Chai, and Vitest.</li>
-              <li>Debug production and development issues using Grafana and Loki.</li>
-              <li>Configure email infrastructure including Postfix, OpenDKIM, SMTP, and DNS records.</li>
-              <li>Prepare technical documentation including HLDs and implementation details.</li>
+              <li>Develop REST APIs in Node.js (Express.js) and FastAPI and frontend features in Vue 3 and React for microservices that communicate over NATS.</li>
+              <li>Manage PostgreSQL schema changes with Sequelize, SQLModel and Alembic migrations, keeping them compatible with existing backend functionality.</li>
+              <li>Diagnose and resolve production incidents by tracing logs and metrics in Grafana and Loki across frontend, backend and database layers.</li>
+              <li>Write HLDs and implementation documents that serve as the reference for building and reviewing new features.</li>
             </ul>
           </article>
         </div>
@@ -1336,23 +1330,30 @@
             <div class="project-number">01 · FULL STACK</div>
             <h3>KPI Scorer</h3>
             <p>
-              KPI performance management system where employees submit KPIs, moderators score them, and the system generates AI-powered performance summaries.
+              AI-assisted KPI performance management system for KPI submission, multi-moderator evaluation, scoring and reporting.
             </p>
 
             <ul>
-              <li>Implemented and modified KPI and KSW backend APIs</li>
+              <li>Engineered MCP tools that connect AI models to application services, so users can retrieve KPIs, run scoring, track submission progress and look up historical scores through conversation instead of navigating the UI</li>
+              <li>Built KPI and KSW (KPI Submission Window) APIs for KPI submission, multi-moderator evaluation and scoring, plus Excel and PDF reports with role-based visibility of evaluation data</li>
               <li>Fixed issues across frontend, backend, and database layers</li>
-              <li>Contributed to unit testing, CI-related issues, and technical documentation</li>
-              <li>Worked across authentication, scoring, validation, reports, notifications</li>
+              <li>Worked across authentication, scoring, validation, reports, and notifications</li>
+              <li>Contributed to unit testing, CI-related fixes, and technical documentation</li>
             </ul>
 
             <div class="tags">
               <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
               <span class="tag">Vue 3</span>
               <span class="tag">PostgreSQL</span>
               <span class="tag">Redis</span>
-              <span class="tag">Docker</span>
               <span class="tag">NATS</span>
+              <span class="tag">Docker</span>
+              <span class="tag">MCP</span>
+              <span class="tag">OAuth 2.0</span>
+              <span class="tag">Mocha</span>
+              <span class="tag">Chai</span>
+              <span class="tag">Vitest</span>
             </div>
           </article>
 
@@ -1360,14 +1361,14 @@
             <div class="project-number">02 · INFRASTRUCTURE</div>
             <h3>Local Mail</h3>
             <p>
-              Self-hosted email platform as a private alternative to third-party transactional email services with domain management and analytics.
+              Self-hosted transactional email platform that lets internal applications send mail without a paid third-party service.
             </p>
 
             <ul>
-              <li>Built React frontend from scratch with live backend APIs</li>
-              <li>Built production-grade email infrastructure (SPF, DKIM, DMARC)</li>
-              <li>Worked on asynchronous task processing and domain verification</li>
-              <li>Implemented email authentication and delivery optimization</li>
+              <li>Built the React 18 + TypeScript frontend from scratch against live FastAPI APIs, covering domain management, domain verification and email analytics</li>
+              <li>Configured Postfix, OpenDKIM, SPF, DKIM and DMARC with automated domain-verification workflows, so emails pass authentication checks and land in inboxes instead of spam</li>
+              <li>Integrated API-key-authenticated email APIs, enabling internal applications to send mail through the self-hosted platform instead of a paid third-party service</li>
+              <li>Diagnosed and fixed email-delivery and background-processing failures across Celery workers, Postfix routing and Alembic migrations</li>
             </ul>
 
             <div class="tags">
@@ -1376,7 +1377,75 @@
               <span class="tag">FastAPI</span>
               <span class="tag">PostgreSQL</span>
               <span class="tag">Celery</span>
+              <span class="tag">Redis</span>
               <span class="tag">Postfix</span>
+              <span class="tag">OpenDKIM</span>
+              <span class="tag">Alembic</span>
+              <span class="tag">Docker</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">03 · FINTECH</div>
+            <h3>FinStack / OrbisPlus</h3>
+            <p>
+              Fintech wallet platform.
+            </p>
+
+            <ul>
+              <li>Set up a Go backend with React admin/customer apps for wallet and ledger flows</li>
+            </ul>
+
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">Gin</span>
+              <span class="tag">GORM</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Goose</span>
+              <span class="tag">Redis</span>
+              <span class="tag">JWT</span>
+              <span class="tag">React</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Swagger/OpenAPI</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">04 · AI · CRM</div>
+            <h3>CommNet</h3>
+            <p>
+              AI-powered multi-channel CRM with a unified inbox.
+            </p>
+
+            <ul>
+              <li>Built AI agents that answer customer queries on Telegram, using RAG search over pgvector and MCP tools to take real-time actions such as order tracking</li>
+            </ul>
+
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">React</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">pgvector</span>
+              <span class="tag">OpenAI</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">MCP</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Telegram Bot API</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">05 · MEAN STACK</div>
+            <h3>Restaurant Record Application</h3>
+            <p>
+              Angular MEAN CRUD app with login and reactive forms, deployed on AWS S3.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Angular</span>
+              <span class="tag">MEAN Stack</span>
+              <span class="tag">AWS S3</span>
             </div>
           </article>
 
@@ -1398,7 +1467,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">⚙️</div>
               <h3>Frontend</h3>
-              <p>React 18, Vue 3, Quasar, TypeScript, Tailwind CSS, Vite</p>
+              <p>React 18, Vue 3, Quasar, Angular, Tailwind CSS, Vite, HTML5, CSS3</p>
             </div>
           </div>
 
@@ -1406,7 +1475,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">🔧</div>
               <h3>Backend</h3>
-              <p>Node.js, FastAPI, Express.js, REST APIs, Microservices</p>
+              <p>Node.js, Express.js, FastAPI, REST APIs, Microservices, MCP, OAuth 2.0, JWT</p>
             </div>
           </div>
 
@@ -1414,7 +1483,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">💾</div>
               <h3>Databases & ORM</h3>
-              <p>PostgreSQL, Sequelize, SQLModel, Alembic, Redis</p>
+              <p>PostgreSQL, MySQL, MongoDB, Redis, Sequelize, SQLModel, Alembic</p>
             </div>
           </div>
 
@@ -1422,7 +1491,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">📨</div>
               <h3>Email Infrastructure</h3>
-              <p>Postfix, OpenDKIM, SMTP, DKIM, SPF, DMARC</p>
+              <p>Postfix, OpenDKIM, SMTP, SPF, DKIM, DMARC, DNS</p>
             </div>
           </div>
 
@@ -1430,7 +1499,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">🧪</div>
               <h3>Testing</h3>
-              <p>Mocha, Chai, Vitest, Unit & Integration Testing</p>
+              <p>Mocha, Chai, Vitest, Integration Testing</p>
             </div>
           </div>
 
@@ -1438,7 +1507,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">🚀</div>
               <h3>DevOps & Tools</h3>
-              <p>Docker, Git, GitLab, Grafana, Loki, AWS S3</p>
+              <p>Docker, Git, GitLab, CI/CD, AWS S3</p>
             </div>
           </div>
 
@@ -1446,7 +1515,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">🔌</div>
               <h3>Messaging & Queues</h3>
-              <p>NATS, Celery, Celery Beat, Redis Caching</p>
+              <p>NATS, Celery, Cron jobs</p>
             </div>
           </div>
 
@@ -1454,7 +1523,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">📚</div>
               <h3>Languages</h3>
-              <p>JavaScript, TypeScript, Python, SQL, C, C++, Java</p>
+              <p>JavaScript, TypeScript, Python, SQL, Java, C, C++, Go</p>
             </div>
           </div>
 
@@ -1462,7 +1531,7 @@
             <div class="skill-card-inner">
               <div class="skill-icon">📊</div>
               <h3>Monitoring</h3>
-              <p>Grafana, Loki, Error Tracking, Performance Analysis</p>
+              <p>Grafana, Loki, Production Debugging</p>
             </div>
           </div>
 
@@ -1489,14 +1558,14 @@
           <div class="achievement">
             <strong>🔍 Production debugging</strong>
             <p>
-              Diagnosed complex issues including Celery, Postfix routing, and Alembic migration conflicts.
+              Diagnosed email-delivery and background-processing failures across Celery workers, Postfix routing, and Alembic migrations.
             </p>
           </div>
 
           <div class="achievement">
             <strong>🤖 AI integration</strong>
             <p>
-              Worked on AI-powered performance summaries and integrated LLM output into production systems.
+              Built MCP tools that connect AI models to application services, and AI agents using RAG search over pgvector.
             </p>
           </div>
         </div>
@@ -1529,6 +1598,13 @@
             <div class="education-date">2022 · 9.48 CGPA</div>
           </div>
 
+          <div class="education-item">
+            <div>
+              <h3>Professional Courses</h3>
+              <p>Marvellous Infosystems, Pune — Python for Machine Learning · Linux System Programming · Angular MEAN Stack · Programming in C, C++ and Java</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1546,7 +1622,7 @@
           </div>
 
           <div class="contact-links">
-            <a href="mailto:vaishnavi.shinde@indiraicem.ac.in">📧 Email</a>
+            <a href="mailto:vaishnavi.shinde7274@gmail.com">📧 Email</a>
             <a href="https://www.linkedin.com/in/vaishnavi-shinde1" target="_blank" rel="noopener">💼 LinkedIn</a>
             <a href="https://github.com/VaishnaviSShinde" target="_blank" rel="noopener">💻 GitHub</a>
           </div>
